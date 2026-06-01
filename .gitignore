@@ -1,0 +1,8 @@
+# Python caches
+__pycache__/
+*.pyc
+
+# Large generated genome FASTAs (3.1 GB each) — regenerate with create_ancestor_and_ah.py.
+# Indexes are useless without the .fa, so ignore them too.
+output/*.fa
+output/*.fa.fai

@@ -1,0 +1,28 @@
+common_ancestor.fa  —  MH/AH common-ancestor genome
+=====================================================
+Created: 2026-06-01   |   Generator: ../create_ancestor_and_ah.py
+
+WHAT IT IS
+  The reconstructed genome of the common ancestor of modern humans (MH) and
+  archaic humans (AH). It is hg19 with every modern-human-derived MPRA variant
+  reverted to its ancestral allele.
+
+HOW WE MADE IT
+  Base genome : hg19.fa
+                (/home/labs/davidgo/Collaboration/Genomes/Genome_fastas/hg19/hg19.fa)
+  Variants    : "Modern human derived MPRA" VARs_anno.xlsx, sheet "Oligos"
+                14,042 variants. For each (chromosome, pos_hg19) the hg19 base
+                equals der_central_var (the derived allele); we set it to
+                anc_central_var (the ancestral allele).  der -> anc.
+
+IMPORTANT
+  * ONLY FIXED, SINGLE-NUCLEOTIDE VARIANTS were changed — one SNV per listed
+    position. No indels, no structural changes, no re-wrapping. Everything else
+    is identical to hg19 (same contigs, same order, same coordinates; file size
+    and .fai are unchanged, so hg19 coordinates still apply).
+  * Original soft-masking (lowercase) is preserved.
+
+VERIFICATION
+  Before each substitution the current base was checked against the expected
+  "from" allele; any mismatch would be written to common_ancestor.mismatches.tsv
+  and left unchanged. Result: 14,042 applied, 0 mismatches (report is empty).

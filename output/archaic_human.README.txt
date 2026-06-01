@@ -1,0 +1,35 @@
+archaic_human.fa  —  archaic-human (AH) genome
+================================================
+Created: 2026-06-01   |   Generator: ../create_ancestor_and_ah.py
+
+WHAT IT IS
+  The reconstructed archaic-human genome. It is the MH/AH common-ancestor
+  sequence (see common_ancestor.README.txt) with every archaic-derived MPRA
+  variant applied on top, i.e. the archaic-specific changes are added.
+
+HOW WE MADE IT
+  Base genome : common_ancestor.fa  (built first, from hg19)
+  Variants    : all_AH_MPRA_v4.tsv
+                (/home/labs/davidgo/Collaboration/ArchaicDerivedMPRA/all_AH_MPRA_v4.tsv)
+                57,401 variants. For each (chr, variant_pos) the ancestor base
+                equals ref (the ancestral allele); we set it to alt (the
+                archaic-derived allele).  ref -> alt.
+
+  The archaic-derived variant calls are based on 4 high-coverage archaic
+  genomes: 3 Neanderthals — Altai, Vindija, Chagyrskaya — and 1 Denisovan
+  (Denisova 3).
+
+IMPORTANT
+  * ONLY FIXED, SINGLE-NUCLEOTIDE VARIANTS were changed — one SNV per listed
+    position. No indels, no structural changes, no re-wrapping. Everything else
+    is identical to hg19/the common ancestor (same contigs, order and
+    coordinates; file size and .fai unchanged, so hg19 coordinates still apply).
+  * The archaic and modern-derived variant sets do not overlap, so the two
+    layers (der->anc, then ref->alt) are independent.
+  * Original soft-masking (lowercase) is preserved.
+
+VERIFICATION
+  Before each substitution the current base was checked against the expected
+  "from" allele (ref); any mismatch would be written to
+  archaic_human.mismatches.tsv and left unchanged. Result: 57,401 applied,
+  0 mismatches (report is empty).
